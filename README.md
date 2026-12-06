@@ -43,4 +43,4 @@ Run `dotnet run --project checks\catalog-check\CatalogCheck.csproj` to verify de
 
 ## Releases
 
-Pushes to `main` build the app and run the development check. If the commits since the previous release require a version bump, semantic-release creates a GitHub Release and tag. Use [Conventional Commit](https://www.conventionalcommits.org/) messages, such as `feat: add package search` or `fix: handle missing version metadata`; use `!` or a `BREAKING CHANGE:` footer for breaking changes. Releases currently contain release notes and a tag, not a downloadable app build.
+Pushes to `main` build the app and run the development check. If the commits since the previous release require a version bump, semantic-release creates a GitHub Release and tag. Releases include `ValheimModUpdater-win-x64.zip`, a self-contained Windows x64 build with the default mod catalog; extract the ZIP and run `ValheimModUpdater.exe` without installing the .NET runtime. Use [Conventional Commit](https://www.conventionalcommits.org/) messages, such as `feat: add package search` or `fix: handle missing version metadata`; use `!` or a `BREAKING CHANGE:` footer for breaking changes.

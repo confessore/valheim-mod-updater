@@ -12,7 +12,17 @@
     "plugins": [
       "@semantic-release/commit-analyzer",
       "@semantic-release/release-notes-generator",
-      "@semantic-release/github"
+      [
+        "@semantic-release/github",
+        {
+          "assets": [
+            {
+              "path": "artifacts/ValheimModUpdater-win-x64.zip",
+              "label": "Windows x64 (self-contained)"
+            }
+          ]
+        }
+      ]
     ]
   }
 }

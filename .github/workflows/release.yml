@@ -31,6 +31,16 @@ jobs:
 
       - run: dotnet run --project checks/catalog-check/CatalogCheck.csproj --configuration Release
 
+      - name: Package self-contained Windows x64 release
+        run: |
+          $publishDirectory = "artifacts\publish"
+          $releaseDirectory = "artifacts\release"
+          dotnet publish src\ValheimModUpdater\ValheimModUpdater.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output $publishDirectory
+          New-Item -ItemType Directory -Path $releaseDirectory -Force | Out-Null
+          Copy-Item "$publishDirectory\ValheimModUpdater.exe" $releaseDirectory
+          Copy-Item src\ValheimModUpdater\Resources\default-mods.json $releaseDirectory
+          Compress-Archive -Path "$releaseDirectory\*" -DestinationPath artifacts\ValheimModUpdater-win-x64.zip -Force
+
       - name: Publish GitHub release when conventional commits require one
         run: npx semantic-release
         env:
