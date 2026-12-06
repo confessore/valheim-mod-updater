@@ -1,0 +1,82 @@
+[
+  {
+    "displayName": "Build Camera",
+    "namespace": "Azumatt",
+    "packageName": "Build_Camera_Custom_Hammers_Edition",
+    "pluginGuid": "Azumatt.BuildCameraCHE",
+    "legacyFiles": ["Build Camera.dll"],
+    "source": 0
+  },
+  {
+    "displayName": "BetterUI",
+    "namespace": "BetterUI_ForeverMaintained",
+    "packageName": "BetterUI_ForeverMaintained",
+    "pluginGuid": "MK_BetterUI",
+    "legacyFiles": ["BetterUI.dll"],
+    "source": 0
+  },
+  {
+    "displayName": "Fires Easy Bake Meshes",
+    "namespace": "incompletionists",
+    "packageName": "FiresEasyBakeMeshes",
+    "pluginGuid": "com.Fire.FiresEasyBakeMeshes",
+    "legacyFiles": ["FiresEasyBakeMeshes.dll", "ebm_indirect", "ebm_indirect_linux"],
+    "source": 0
+  },
+  {
+    "displayName": "Fires Fixes",
+    "namespace": "incompletionists",
+    "packageName": "FiresFixes",
+    "pluginGuid": "com.Fire.FiresFixes",
+    "legacyFiles": ["FiresFixes.dll"],
+    "source": 0
+  },
+  {
+    "displayName": "Fires Ghetto Networking",
+    "namespace": "incompletionists",
+    "packageName": "FiresGhettoNetworking",
+    "pluginGuid": "com.Fire.FiresGhettoNetworkMod",
+    "legacyFiles": ["VAGhettoNetworking.dll"],
+    "source": 0
+  },
+  {
+    "displayName": "PlantEasily",
+    "namespace": "Advize",
+    "packageName": "PlantEasily",
+    "pluginGuid": "advize.PlantEasily",
+    "legacyFiles": ["Advize_PlantEasily.dll"],
+    "source": 1
+  },
+  {
+    "displayName": "PlantEverything",
+    "namespace": "Advize",
+    "packageName": "PlantEverything",
+    "pluginGuid": "advize.PlantEverything",
+    "legacyFiles": ["Advize_PlantEverything.dll"],
+    "source": 1
+  },
+  {
+    "displayName": "Quick Stack - Store - Sort - Trash - Restock",
+    "namespace": "Goldenrevolver",
+    "packageName": "Quick_Stack_Store_Sort_Trash_Restock",
+    "pluginGuid": "goldenrevolver.quick_stack_store",
+    "legacyFiles": ["QuickStackStore.dll"],
+    "source": 1
+  },
+  {
+    "displayName": "FarLands",
+    "namespace": "Ivvty",
+    "packageName": "FarLands",
+    "pluginGuid": "ru.ivest.farlands",
+    "legacyFiles": ["FarLands.dll"],
+    "source": 0
+  },
+  {
+    "displayName": "WeatherOverhaul",
+    "namespace": "Ivvty",
+    "packageName": "WeatherOverhaul",
+    "pluginGuid": "ru.ivest.weatheroverhaul",
+    "legacyFiles": ["WeatherOverhaul.dll"],
+    "source": 0
+  }
+]

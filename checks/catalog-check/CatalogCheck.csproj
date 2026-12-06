@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Models.cs" Link="Models.cs" />
+    <Compile Include="..\..\ModCatalog.cs" Link="ModCatalog.cs" />
+    <Compile Include="..\..\ModBatchProcessor.cs" Link="ModBatchProcessor.cs" />
+    <Compile Include="..\..\PackageArchiveLayout.cs" Link="PackageArchiveLayout.cs" />
+    <Compile Include="..\..\ModRepositoryClient.cs" Link="ModRepositoryClient.cs" />
+    <Compile Include="..\..\VersionComparer.cs" Link="VersionComparer.cs" />
+    <Compile Include="..\..\PluginLogParser.cs" Link="PluginLogParser.cs" />
+    <Content Include="..\..\default-mods.json" Link="default-mods.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
