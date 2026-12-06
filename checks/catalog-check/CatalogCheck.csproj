@@ -6,13 +6,13 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\..\Models.cs" Link="Models.cs" />
-    <Compile Include="..\..\ModCatalog.cs" Link="ModCatalog.cs" />
-    <Compile Include="..\..\ModBatchProcessor.cs" Link="ModBatchProcessor.cs" />
-    <Compile Include="..\..\PackageArchiveLayout.cs" Link="PackageArchiveLayout.cs" />
-    <Compile Include="..\..\ModRepositoryClient.cs" Link="ModRepositoryClient.cs" />
-    <Compile Include="..\..\VersionComparer.cs" Link="VersionComparer.cs" />
-    <Compile Include="..\..\PluginLogParser.cs" Link="PluginLogParser.cs" />
-    <Content Include="..\..\default-mods.json" Link="default-mods.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="..\..\src\ValheimModUpdater\Models\Models.cs" Link="Models.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Application\ModCatalog.cs" Link="ModCatalog.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Application\ModBatchProcessor.cs" Link="ModBatchProcessor.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Packages\PackageArchiveLayout.cs" Link="PackageArchiveLayout.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Repositories\ModRepositoryClient.cs" Link="ModRepositoryClient.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Versioning\VersionComparer.cs" Link="VersionComparer.cs" />
+    <Compile Include="..\..\src\ValheimModUpdater\Game\PluginLogParser.cs" Link="PluginLogParser.cs" />
+    <Content Include="..\..\src\ValheimModUpdater\Resources\default-mods.json" Link="default-mods.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

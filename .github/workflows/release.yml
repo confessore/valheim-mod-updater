@@ -27,7 +27,7 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
-      - run: dotnet build ValheimModUpdater.csproj --configuration Release
+      - run: dotnet build ValheimModUpdater.slnx --configuration Release
 
       - run: dotnet run --project checks/catalog-check/CatalogCheck.csproj --configuration Release
 

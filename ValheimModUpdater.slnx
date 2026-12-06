@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ValheimModUpdater/ValheimModUpdater.csproj" />
+  <Project Path="checks/catalog-check/CatalogCheck.csproj" />
+</Solution>

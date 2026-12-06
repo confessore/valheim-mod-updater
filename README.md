@@ -5,7 +5,7 @@ A small Windows desktop app targeting .NET 10. It checks Valheim mods against He
 ## Run
 
 1. Build with the .NET 10 SDK: `dotnet build`.
-2. To publish a Windows x64 executable: `dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true`. The output is `bin\Release\net10.0-windows\win-x64\publish\ValheimModUpdater.exe`.
+2. To publish a Windows x64 executable: `dotnet publish src\ValheimModUpdater\ValheimModUpdater.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true`. The output is `src\ValheimModUpdater\bin\Release\net10.0-windows\win-x64\publish\ValheimModUpdater.exe`.
 3. Run the app. It defaults to `C:\Program Files (x86)\Steam\steamapps\common\Valheim`; use **Browse…** if Valheim is installed elsewhere. The published app requires the .NET 10 Windows Desktop Runtime.
 4. The app checks managed packages on startup. Built-in plugin versions can be read from the last BepInEx startup log; packages installed by this updater are also tracked by file hashes.
 5. Use **Add mod URL…** to add a Hexium or Thunderstore package page.
@@ -14,9 +14,9 @@ A small Windows desktop app targeting .NET 10. It checks Valheim mods against He
 
 ## Mod configuration
 
-The managed mod list and game path are saved in `%LOCALAPPDATA%\ValheimModUpdater\settings.json`. The initial list of managed packages is stored in `default-mods.json` and copied into settings on first run. On upgrade, the app merges that list with existing user-added mods and removes unsupported repository entries. After migration, all managed mods are in the user settings file; edit it to add, change, or remove entries.
+The managed mod list and game path are saved in `%LOCALAPPDATA%\ValheimModUpdater\settings.json`. The initial list of managed packages is stored in `src\ValheimModUpdater\Resources\default-mods.json` and copied into settings on first run. On upgrade, the app merges that list with existing user-added mods and removes unsupported repository entries. After migration, all managed mods are in the user settings file; edit it to add, change, or remove entries.
 
-The initial managed packages are defined in `default-mods.json`; the user settings file becomes the single source of truth after first run or migration.
+The initial managed packages are defined in `src\ValheimModUpdater\Resources\default-mods.json`; the user settings file becomes the single source of truth after first run or migration.
 
 **Remove selected** uninstalls files installed and tracked by this updater, then removes the mods from the settings list. It backs up files before deleting them. Files that have been modified since installation, or were installed outside this updater, are left untouched.
 
@@ -34,6 +34,12 @@ The repositories do not provide a package checksum through the public metadata u
 ## Development check
 
 Run `dotnet run --project checks\catalog-check\CatalogCheck.csproj` to verify default configuration identities, supported page URLs, package layouts, and install/update availability rules.
+
+## Project structure
+
+- `src/ValheimModUpdater/` contains the Windows desktop app; see [Architecture](docs/architecture.md).
+- `checks/` contains the runnable catalog and package behavior check.
+- `docs/` contains the [architecture overview](docs/architecture.md).
 
 ## Releases
 

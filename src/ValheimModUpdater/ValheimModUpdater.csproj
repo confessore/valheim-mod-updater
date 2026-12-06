@@ -9,8 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="checks\**\*.cs" />
-    <Content Include="default-mods.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Resources\default-mods.json" Link="default-mods.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
