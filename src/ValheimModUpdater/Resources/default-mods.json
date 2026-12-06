@@ -16,14 +16,6 @@
     "source": 0
   },
   {
-    "displayName": "Fires Easy Bake Meshes",
-    "namespace": "incompletionists",
-    "packageName": "FiresEasyBakeMeshes",
-    "pluginGuid": "com.Fire.FiresEasyBakeMeshes",
-    "legacyFiles": ["FiresEasyBakeMeshes.dll", "ebm_indirect", "ebm_indirect_linux"],
-    "source": 0
-  },
-  {
     "displayName": "Fires Fixes",
     "namespace": "incompletionists",
     "packageName": "FiresFixes",
@@ -78,5 +70,50 @@
     "pluginGuid": "ru.ivest.weatheroverhaul",
     "legacyFiles": ["WeatherOverhaul.dll"],
     "source": 0
+  },
+  {
+    "displayName": "SteadyFrame",
+    "namespace": "Ivvty",
+    "packageName": "SteadyFrame",
+    "pluginGuid": "",
+    "legacyFiles": [],
+    "source": 1,
+    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Ivvty/SteadyFrame/"
+  },
+  {
+    "displayName": "IsModded",
+    "namespace": "djcdevelopment",
+    "packageName": "IsModded",
+    "pluginGuid": "",
+    "legacyFiles": [],
+    "source": 1,
+    "pageUrl": "https://thunderstore.io/c/valheim/p/djcdevelopment/IsModded/"
+  },
+  {
+    "displayName": "ContentsWithin",
+    "namespace": "MSchmoecker",
+    "packageName": "ContentsWithin",
+    "pluginGuid": "",
+    "legacyFiles": [],
+    "source": 1,
+    "pageUrl": "https://thunderstore.io/c/valheim/p/MSchmoecker/ContentsWithin/"
+  },
+  {
+    "displayName": "CraftFromStorage",
+    "namespace": "Hoose",
+    "packageName": "CraftFromStorage",
+    "pluginGuid": "",
+    "legacyFiles": [],
+    "source": 1,
+    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Hoose/CraftFromStorage/"
+  },
+  {
+    "displayName": "CookFromStorage",
+    "namespace": "Hoose",
+    "packageName": "CookFromStorage",
+    "pluginGuid": "",
+    "legacyFiles": [],
+    "source": 1,
+    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Hoose/CookFromStorage/"
   }
 ]

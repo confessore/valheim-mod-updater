@@ -7,7 +7,25 @@ static void Assert(bool condition, string message)
 }
 
 var defaults = ModCatalog.ReadDefaultMods(Path.Combine(AppContext.BaseDirectory, "default-mods.json"));
-Assert(defaults.Count == 10, "The default mod configuration is incomplete.");
+var expectedDefaultKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+{
+    "Azumatt/Build_Camera_Custom_Hammers_Edition",
+    "BetterUI_ForeverMaintained/BetterUI_ForeverMaintained",
+    "incompletionists/FiresFixes",
+    "incompletionists/FiresGhettoNetworking",
+    "Advize/PlantEasily",
+    "Advize/PlantEverything",
+    "Goldenrevolver/Quick_Stack_Store_Sort_Trash_Restock",
+    "Ivvty/FarLands",
+    "Ivvty/WeatherOverhaul",
+    "Ivvty/SteadyFrame",
+    "djcdevelopment/IsModded",
+    "MSchmoecker/ContentsWithin",
+    "Hoose/CraftFromStorage",
+    "Hoose/CookFromStorage"
+};
+Assert(defaults.Select(mod => mod.Key).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(expectedDefaultKeys),
+    "The default mod configuration does not match the configured mod catalog.");
 var quickStack = defaults.Single(mod => mod.PackageName == "Quick_Stack_Store_Sort_Trash_Restock");
 Assert(quickStack.Namespace == "Goldenrevolver", "Quick Stack package namespace changed.");
 Assert(quickStack.PluginGuid == "goldenrevolver.quick_stack_store", "Quick Stack plugin GUID changed.");
