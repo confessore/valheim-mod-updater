@@ -14,9 +14,9 @@ A small Windows desktop app targeting .NET 10. It checks Valheim mods against He
 
 ## Mod configuration
 
-The managed mod list and game path are saved in `%LOCALAPPDATA%\ValheimModUpdater\settings.json`. The initial list of managed packages is stored in `src\ValheimModUpdater\Resources\default-mods.json` and copied into settings on first run. On upgrade, the app merges that list with existing user-added mods and removes unsupported repository entries. After migration, all managed mods are in the user settings file; edit it to add, change, or remove entries.
+The managed mod list and game path are saved in `%LOCALAPPDATA%\ValheimModUpdater\settings.json`. The initial list of managed packages is stored in `src\ValheimModUpdater\Resources\default-mods.json` and copied into settings on first run. After first run, the user settings file is the single source of truth; edit it to add, change, or remove entries. Older settings formats are not migrated. Back up or delete an unsupported `settings.json` to start with fresh settings and the default game path.
 
-The initial managed packages are defined in `src\ValheimModUpdater\Resources\default-mods.json`; the user settings file becomes the single source of truth after first run or migration.
+The initial managed packages are defined in `src\ValheimModUpdater\Resources\default-mods.json`; the user settings file becomes the single source of truth after first run.
 
 **Remove selected** uninstalls files installed and tracked by this updater, then removes the mods from the settings list. It backs up files before deleting them. Files that have been modified since installation, or were installed outside this updater, are left untouched.
 

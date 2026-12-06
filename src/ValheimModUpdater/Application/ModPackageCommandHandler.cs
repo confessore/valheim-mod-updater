@@ -44,7 +44,6 @@ internal sealed class ModPackageCommandHandler
             Namespace = row.Definition.Namespace,
             PackageName = row.Definition.PackageName,
             Version = row.LatestVersion,
-            LegacyFiles = row.Definition.LegacyFiles,
             Source = row.Definition.Source
         };
         await File.WriteAllTextAsync(jobPath, JsonSerializer.Serialize(job, JsonOptions), cancellationToken);

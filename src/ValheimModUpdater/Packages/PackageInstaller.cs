@@ -58,7 +58,6 @@ internal static class PackageInstaller
         EnsureUnderRoot(AppPaths.StagingDirectory, job.ArchivePath);
         if (!Path.GetFullPath(job.StatePath).Equals(Path.GetFullPath(AppPaths.InstalledStatePath), StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("The update job has an unexpected state-file path.");
-        job.LegacyFiles = mod.LegacyFiles;
         job.DisplayName = mod.DisplayName;
 
         ModUpdateChecker.ValidateGameDirectory(job.GameDirectory);
@@ -139,7 +138,7 @@ internal static class PackageInstaller
                 throw new InvalidDataException("Package contains duplicate plugin paths.");
 
             var newRelativePaths = stagedFiles.Select(file => file.RelativePath).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var removals = new HashSet<string>(mod.LegacyFiles, StringComparer.OrdinalIgnoreCase);
+            var removals = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (previousPackage is not null)
             {
                 foreach (var oldFile in previousPackage.Files)

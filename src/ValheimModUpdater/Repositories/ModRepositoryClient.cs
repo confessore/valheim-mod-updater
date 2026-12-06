@@ -64,7 +64,7 @@ internal sealed class ModRepositoryClient
     public async Task<ModPageImport> ResolveModPageAsync(string pageUrl, CancellationToken cancellationToken)
     {
         var address = ParseModPageUrl(pageUrl);
-        var definition = new ModDefinition(address.PackageName, address.Namespace, address.PackageName, "", [], address.Source)
+        var definition = new ModDefinition(address.PackageName, address.Namespace, address.PackageName, "", address.Source)
         {
             PageUrl = pageUrl.Trim()
         };

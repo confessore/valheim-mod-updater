@@ -21,24 +21,11 @@ internal static class SettingsStore
         var settings = JsonSerializer.Deserialize<AppSettings>(json, JsonOptions)
             ?? throw new InvalidDataException("The saved updater settings are invalid.");
 
-        if (TryGetProperty(root, "mods", out _))
-        {
-            settings.Mods ??= [];
-            var validMods = ModCatalog.GetAll(settings.Mods);
-            if (validMods.Count != settings.Mods.Count || TryGetProperty(root, "protectedNexusApiKey", out _))
-            {
-                settings.Mods = validMods.ToList();
-                Save(settings);
-            }
-            return settings;
-        }
+        if (!TryGetProperty(root, "mods", out _))
+            throw new InvalidDataException("The saved updater settings use an unsupported format. Back up or delete settings.json to start with fresh settings.");
 
-        var legacyMods = TryGetProperty(root, "customMods", out var customModsElement)
-            ? customModsElement.Deserialize<List<ModDefinition>>(JsonOptions) ?? []
-            : [];
-        var defaults = ModCatalog.ReadDefaultMods(AppPaths.DefaultModsPath);
-        settings.Mods = ModCatalog.MergeLegacySettings(legacyMods, defaults).ToList();
-        Save(settings);
+        settings.Mods ??= [];
+        settings.Mods = ModCatalog.GetAll(settings.Mods).ToList();
         return settings;
     }
 

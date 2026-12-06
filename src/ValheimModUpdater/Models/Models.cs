@@ -13,7 +13,6 @@ internal sealed record ModDefinition(
     string Namespace,
     string PackageName,
     string PluginGuid,
-    string[] LegacyFiles,
     ModSource Source = ModSource.Hexium)
 {
     public string Key => $"{Namespace}/{PackageName}";
@@ -112,7 +111,6 @@ internal sealed class UpdateJob
     public string Namespace { get; set; } = "";
     public string PackageName { get; set; } = "";
     public string Version { get; set; } = "";
-    public string[] LegacyFiles { get; set; } = [];
     public ModSource Source { get; set; }
 }
 

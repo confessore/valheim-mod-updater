@@ -1,3 +1,4 @@
+using System.Text.Json;
 using ValheimModUpdater;
 
 static void Assert(bool condition, string message)
@@ -26,19 +27,32 @@ var expectedDefaultKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
 };
 Assert(defaults.Select(mod => mod.Key).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(expectedDefaultKeys),
     "The default mod configuration does not match the configured mod catalog.");
+foreach (var mod in defaults)
+{
+    Assert(!string.IsNullOrWhiteSpace(mod.PageUrl), $"Default package {mod.Key} has no page URL.");
+    var page = ModRepositoryClient.ParseModPageUrl(mod.PageUrl!);
+    Assert(page.Source == mod.Source && page.Namespace == mod.Namespace && page.PackageName == mod.PackageName,
+        $"Default package {mod.Key} has a page URL for a different package.");
+}
+using (var catalogDocument = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "default-mods.json"))))
+    Assert(catalogDocument.RootElement.EnumerateArray().All(mod => !mod.TryGetProperty("legacyFiles", out _)),
+        "Default packages must not contain legacy file mappings.");
 var quickStack = defaults.Single(mod => mod.PackageName == "Quick_Stack_Store_Sort_Trash_Restock");
 Assert(quickStack.Namespace == "Goldenrevolver", "Quick Stack package namespace changed.");
 Assert(quickStack.PluginGuid == "goldenrevolver.quick_stack_store", "Quick Stack plugin GUID changed.");
-Assert(quickStack.LegacyFiles.Contains("QuickStackStore.dll"), "Quick Stack plugin filename is not mapped.");
 Assert(PluginLogParser.TryParse("[Info   :   BepInEx] Loading [Stack - Store - Sort - Restock 1.4.16] (goldenrevolver.quick_stack_store)", out var quickStackGuid, out var quickStackVersion) &&
        quickStackGuid == quickStack.PluginGuid && quickStackVersion == "1.4.16",
     "A multi-word plugin name was incorrectly parsed as its installed version.");
-var customQuickStack = quickStack with { DisplayName = "Custom Quick Stack" };
-var migrated = ModCatalog.MergeLegacySettings([customQuickStack, new ModDefinition("Legacy unsupported", "old", "mod", "", [], (ModSource)2)], defaults);
-Assert(migrated.Count == defaults.Count && migrated.Single(mod => mod.Key == quickStack.Key).DisplayName == "Custom Quick Stack",
-    "Legacy settings migration did not preserve user entries, merge defaults, and discard unsupported sources.");
+try
+{
+    _ = ModCatalog.GetAll([new ModDefinition("Unsupported source", "old", "mod", "", (ModSource)2)]);
+    throw new InvalidOperationException("An unsupported repository source was accepted.");
+}
+catch (InvalidDataException)
+{
+}
 
-var installed = new ModDefinition("Check", "Check", "Check", "check.guid", []);
+var installed = new ModDefinition("Check", "Check", "Check", "check.guid");
 Assert(new ModRow(installed, "Unknown", "1.0.0", "", "https://example.test/package.zip", false).CanApply,
     "A detected latest package should be installable when no installed version is known.");
 Assert(new ModRow(installed, "1.0.0", "2.0.0", "", "https://example.test/package.zip", true).CanApply,

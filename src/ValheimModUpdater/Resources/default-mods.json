@@ -4,88 +4,86 @@
     "namespace": "Azumatt",
     "packageName": "Build_Camera_Custom_Hammers_Edition",
     "pluginGuid": "Azumatt.BuildCameraCHE",
-    "legacyFiles": ["Build Camera.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/Azumatt/Build_Camera_Custom_Hammers_Edition/"
   },
   {
     "displayName": "BetterUI",
     "namespace": "BetterUI_ForeverMaintained",
     "packageName": "BetterUI_ForeverMaintained",
     "pluginGuid": "MK_BetterUI",
-    "legacyFiles": ["BetterUI.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/BetterUI_ForeverMaintained/BetterUI_ForeverMaintained/"
   },
   {
     "displayName": "Fires Fixes",
     "namespace": "incompletionists",
     "packageName": "FiresFixes",
     "pluginGuid": "com.Fire.FiresFixes",
-    "legacyFiles": ["FiresFixes.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/incompletionists/FiresFixes/"
   },
   {
     "displayName": "Fires Ghetto Networking",
     "namespace": "incompletionists",
     "packageName": "FiresGhettoNetworking",
     "pluginGuid": "com.Fire.FiresGhettoNetworkMod",
-    "legacyFiles": ["VAGhettoNetworking.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/incompletionists/FiresGhettoNetworking/"
   },
   {
     "displayName": "PlantEasily",
     "namespace": "Advize",
     "packageName": "PlantEasily",
     "pluginGuid": "advize.PlantEasily",
-    "legacyFiles": ["Advize_PlantEasily.dll"],
-    "source": 1
+    "source": 1,
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Advize/PlantEasily/"
   },
   {
     "displayName": "PlantEverything",
     "namespace": "Advize",
     "packageName": "PlantEverything",
     "pluginGuid": "advize.PlantEverything",
-    "legacyFiles": ["Advize_PlantEverything.dll"],
-    "source": 1
+    "source": 1,
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Advize/PlantEverything/"
   },
   {
     "displayName": "Quick Stack - Store - Sort - Trash - Restock",
     "namespace": "Goldenrevolver",
     "packageName": "Quick_Stack_Store_Sort_Trash_Restock",
     "pluginGuid": "goldenrevolver.quick_stack_store",
-    "legacyFiles": ["QuickStackStore.dll"],
-    "source": 1
+    "source": 1,
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Goldenrevolver/Quick_Stack_Store_Sort_Trash_Restock/"
   },
   {
     "displayName": "FarLands",
     "namespace": "Ivvty",
     "packageName": "FarLands",
     "pluginGuid": "ru.ivest.farlands",
-    "legacyFiles": ["FarLands.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/Ivvty/FarLands/"
   },
   {
     "displayName": "WeatherOverhaul",
     "namespace": "Ivvty",
     "packageName": "WeatherOverhaul",
     "pluginGuid": "ru.ivest.weatheroverhaul",
-    "legacyFiles": ["WeatherOverhaul.dll"],
-    "source": 0
+    "source": 0,
+    "pageUrl": "https://hexium.gg/valheim/p/Ivvty/WeatherOverhaul/"
   },
   {
     "displayName": "SteadyFrame",
     "namespace": "Ivvty",
     "packageName": "SteadyFrame",
     "pluginGuid": "",
-    "legacyFiles": [],
     "source": 1,
-    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Ivvty/SteadyFrame/"
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Ivvty/SteadyFrame/"
   },
   {
     "displayName": "IsModded",
     "namespace": "djcdevelopment",
     "packageName": "IsModded",
     "pluginGuid": "",
-    "legacyFiles": [],
     "source": 1,
     "pageUrl": "https://thunderstore.io/c/valheim/p/djcdevelopment/IsModded/"
   },
@@ -94,7 +92,6 @@
     "namespace": "MSchmoecker",
     "packageName": "ContentsWithin",
     "pluginGuid": "",
-    "legacyFiles": [],
     "source": 1,
     "pageUrl": "https://thunderstore.io/c/valheim/p/MSchmoecker/ContentsWithin/"
   },
@@ -103,17 +100,15 @@
     "namespace": "Hoose",
     "packageName": "CraftFromStorage",
     "pluginGuid": "",
-    "legacyFiles": [],
     "source": 1,
-    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Hoose/CraftFromStorage/"
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Hoose/CraftFromStorage/"
   },
   {
     "displayName": "CookFromStorage",
     "namespace": "Hoose",
     "packageName": "CookFromStorage",
     "pluginGuid": "",
-    "legacyFiles": [],
     "source": 1,
-    "pageUrl": "https://old.thunderstore.io/c/valheim/p/Hoose/CookFromStorage/"
+    "pageUrl": "https://thunderstore.io/c/valheim/p/Hoose/CookFromStorage/"
   }
 ]
